@@ -1,0 +1,207 @@
+:root {
+  --cream: #f3ede2;
+  --cream-soft: #e9e0cf;
+  --gold: #3f8f5b;
+  --gold-bright: #83c995;
+  --gold-dim: rgba(63, 143, 91, 0.35);
+  --ink: #0a0908;
+  --charcoal: #121009;
+  --charcoal-2: #1a1712;
+  --stone: #241f17;
+  --text: #ece5d8;
+  --text-muted: rgba(236, 229, 216, 0.62);
+  --line: rgba(63, 143, 91, 0.22);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(20, 17, 12, 0.72);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lux: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #26352b;
+  border-radius: 8px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.container {
+  width: min(1240px, 92%);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.section {
+  position: relative;
+  padding: clamp(90px, 12vw, 150px) 0;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  color: var(--cream);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.section-lede {
+  max-width: 560px;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  margin-top: 18px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: box-shadow 0.4s var(--ease-lux), transform 0.4s var(--ease-lux),
+    background 0.4s var(--ease-lux), color 0.4s var(--ease-lux);
+  will-change: transform;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, #286540);
+  color: #0b1c10;
+  box-shadow: 0 12px 34px -12px rgba(63, 143, 91, 0.65);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 20px 48px -12px rgba(131, 201, 149, 0.8);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* ---------- shared reveal (GSAP fallback while JS boots) ---------- */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.no-motion * {
+  animation-duration: 0.001s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+}
+
+.no-motion html {
+  scroll-behavior: auto;
+}
+
+/* ---------- noise + vignette atmosphere ---------- */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+}
